@@ -47,6 +47,15 @@ function arena_wisata_enqueue_assets() {
         filemtime( $theme_dir . '/assets/js/main.js' ),
         true
     );
+
+    wp_localize_script(
+        'arena-wisata-main',
+        'arenaWisataAjax',
+        array(
+            'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+            'action'  => 'arena_wisata_submit_registration',
+        )
+    );
 }
 add_action( 'wp_enqueue_scripts', 'arena_wisata_enqueue_assets' );
 
@@ -57,10 +66,10 @@ function arena_wisata_fallback_menu() {
     $home_url = esc_url( home_url( '/' ) );
     ?>
     <ul class="nav-list">
-        <li><a href="<?php echo $home_url; ?>">Beranda</a></li>
-        <li><a href="<?php echo $home_url; ?>#tentang-kami">Tentang Kami</a></li>
+        <li><a href="<?php echo $home_url; ?>" class="<?php echo is_front_page() ? 'is-current' : ''; ?>">Beranda</a></li>
+        <li><a href="<?php echo esc_url( home_url( '/tentang-kami/' ) ); ?>" class="<?php echo is_page( 'tentang-kami' ) ? 'is-current' : ''; ?>">Tentang Kami</a></li>
         <li class="menu-item-has-children">
-            <a href="<?php echo $home_url; ?>#sertifikasi" class="nav-dropdown-toggle">
+            <a href="<?php echo $home_url; ?>#sertifikasi" class="nav-dropdown-toggle <?php echo ( is_singular( 'pelatihan' ) || is_page( 'pendaftaran' ) ) ? 'is-current' : ''; ?>">
                 Pelatihan
                 <svg class="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="6 9 12 15 18 9"></polyline>
@@ -69,12 +78,17 @@ function arena_wisata_fallback_menu() {
             <ul class="sub-menu">
                 <li><a href="<?php echo $home_url; ?>#sertifikasi">Program Sertifikasi</a></li>
                 <li><a href="<?php echo $home_url; ?>#non-sertifikasi">Program Non Sertifikasi</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/pelatihan/tkbt-tingkat-2-kemnaker-ri/' ) ); ?>">Detail Pelatihan (TKBT 2)</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/pendaftaran/' ) ); ?>">Pendaftaran Pelatihan</a></li>
             </ul>
         </li>
-        <li><a href="<?php echo $home_url; ?>#artikel">Artikel</a></li>
-        <li><a href="<?php echo $home_url; ?>#aktivitas">Aktivitas</a></li>
+        <li><a href="<?php echo esc_url( home_url( '/artikel/' ) ); ?>" class="<?php echo is_page( 'artikel' ) ? 'is-current' : ''; ?>">Artikel</a></li>
+        <li><a href="<?php echo esc_url( home_url( '/aktivitas/' ) ); ?>" class="<?php echo is_page( 'aktivitas' ) ? 'is-current' : ''; ?>">Aktivitas</a></li>
         <li><a href="#siteFooter">Kontak</a></li>
     </ul>
     <?php
 }
+require_once get_template_directory() . '/inc/training-data.php';
+require_once get_template_directory() . '/inc/post-types.php';
+require_once get_template_directory() . '/inc/ajax-handler.php';
+require_once get_template_directory() . '/inc/seo-security-audit.php';

@@ -11,6 +11,8 @@ $header_variant = is_front_page() ? 'site-header--transparent' : 'site-header--s
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
 <header class="site-header <?php echo esc_attr( $header_variant ); ?>" id="siteHeader">
     <div class="container header-inner">
         <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="site-logo" aria-label="Fresh Consultant Beranda">

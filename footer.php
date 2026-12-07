@@ -41,10 +41,10 @@
                 <h3 class="footer-heading">Navigasi</h3>
                 <ul class="footer-links">
                     <li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Beranda</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/#tentang-kami' ) ); ?>">Tentang Kami</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/pendaftaran/' ) ); ?>">Kontak</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/#artikel' ) ); ?>">Artikel</a></li>
-                    <li><a href="<?php echo esc_url( home_url( '/#aktivitas' ) ); ?>">Aktivitas</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/tentang-kami/' ) ); ?>">Tentang Kami</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/pendaftaran/' ) ); ?>">Kontak &amp; Pendaftaran</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/artikel/' ) ); ?>">Artikel</a></li>
+                    <li><a href="<?php echo esc_url( home_url( '/aktivitas/' ) ); ?>">Aktivitas</a></li>
                 </ul>
             </div>
 
