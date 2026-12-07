@@ -1,0 +1,1 @@
+console.log('Arena Wisata Theme JS loaded');
